@@ -9,9 +9,13 @@ GEDUNG_UI = {
     "Fakultas Teknik (FT)": (-6.3623, 106.8242),
     "Fakultas Ilmu Pengetahuan Budaya (FIB)": (-6.3635, 106.8260),
     "Fakultas Ilmu Sosial & Ilmu Politik (FISIP)": (-6.3612, 106.8295),
+    "Fakultas Ilmu Administrasi (FIA)": (-6.3606, 106.8301),
     "Fakultas Ekonomi & Bisnis (FEB)": (-6.3602, 106.8262),
     "Fakultas Hukum (FH)": (-6.3644, 106.8300),
+    "Fakultas Psikologi (FPsi)": (-6.3627, 106.8283),
+    "Fakultas MIPA (FMIPA)": (-6.3696, 106.8268),
     "Rumpun Ilmu Kesehatan (RIK)": (-6.3695, 106.8312),
+    "Program Pendidikan Vokasi UI": (-6.3710, 106.8293),
     "Stasiun UI": (-6.3606, 106.8317),
 }
 

@@ -2,7 +2,7 @@ import math
 
 # Daftar koordinat gedung/tujuan populer di UI Depok (Latitude, Longitude)
 GEDUNG_UI = {
-    "Gedung Baru Fasilkom UI": (-6.3649, 106.8287),
+    "Gedung Baru Fasilkom UI": (-6.370216489277029, 106.82709373549889),
     "Gedung Lama Fasilkom UI": (-6.3642, 106.8285),
     "Perpustakaan Pusat (Perpusat)": (-6.3647, 106.8315),
     "Balairung UI": (-6.3672, 106.8294),

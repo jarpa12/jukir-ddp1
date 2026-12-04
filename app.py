@@ -59,10 +59,10 @@ st.markdown("---")
 
 # --- SIDEBAR: FILTER & LAPOR STATUS ---
 st.sidebar.header("🔍 Filter Peta")
-filter_kendaraan = st.sidebar.multiselect(
+filter_kendaraan = st.sidebar.radio(
     "Jenis Kendaraan:",
-    options=df["Kendaraan"].unique(),
-    default=df["Kendaraan"].unique()
+    options=["Motor", "Mobil"],
+    horizontal=True
 )
 filter_status = st.sidebar.multiselect(
     "Status Ketersediaan:",
@@ -71,7 +71,7 @@ filter_status = st.sidebar.multiselect(
 )
 
 df_filtered = df[
-    (df["Kendaraan"].isin(filter_kendaraan)) &
+    (df["Kendaraan"] == filter_kendaraan) &
     (df["Status"].isin(filter_status))
 ]
 

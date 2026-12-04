@@ -97,7 +97,7 @@ with tab_admin:
                 nama_baru = st.text_input("Nama Parkiran (misal: Parkiran Motor FH UI)")
                 lat_baru = st.number_input("Latitude (contoh: -6.3644)", value=-6.3640, format="%.6f")
                 lon_baru = st.number_input("Longitude (contoh: 106.8286)", value=106.8285, format="%.6f")
-                kendaraan_baru = st.selectbox("Jenis Kendaraan:", ["Motor", "Mobil", "Mobil & Motor"])
+                kendaraan_baru = st.selectbox("Jenis Kendaraan:", ["Motor", "Mobil"])
                 kapasitas_baru = st.number_input("Estimasi Kapasitas Slot:", min_value=10, max_value=1000, value=100, step=10)
                 status_awal = st.selectbox("Status Awal:", ["Lega", "Ramai", "Penuh"])
 

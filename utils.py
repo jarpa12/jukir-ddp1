@@ -1,6 +1,7 @@
 import math
 from pathlib import Path
 import streamlit as st
+from datetime import datetime, date
 
 # Daftar koordinat gedung/tujuan populer di UI Depok (Latitude, Longitude)
 GEDUNG_UI = {
@@ -104,3 +105,36 @@ def tampilkan_header(judul, subjudul, tampilkan_badge=False):
         )
         clean_html = "\n".join(line.strip() for line in raw_html.splitlines())
         st.markdown(clean_html, unsafe_allow_html=True)
+
+def hitung_tarif_parkir(jam_masuk, jam_keluar):
+    """
+    Menghitung estimasi durasi (pembulatan ke atas per jam) dan tarif parkir khusus Mobil di Kampus UI.
+    Mengembalikan tuple (durasi_jam, total_tarif, keterangan).
+    """
+    dt_masuk = datetime.combine(date.today(), jam_masuk)
+    dt_keluar = datetime.combine(date.today(), jam_keluar)
+
+    if dt_keluar <= dt_masuk:
+        return 0, 0, "Jam keluar harus lebih akhir daripada jam masuk."
+
+    selisih_detik = (dt_keluar - dt_masuk).total_seconds()
+    durasi_jam = int(-(-selisih_detik // 3600))  # Pembulatan ke atas per jam
+
+    tarif_awal = 7000
+    tarif_berikutnya = 3500
+    tarif_maks = 21000  # Batas tarif harian maksimal mobil
+
+    if durasi_jam == 1:
+        total = tarif_awal
+    else:
+        total = tarif_awal + (durasi_jam - 1) * tarif_berikutnya
+
+    total = min(total, tarif_maks)
+
+    keterangan = (
+        "Dikenakan tarif parkir umum (mengacu pada ketentuan pengelola parkir kampus, "
+        "seperti Rp7.000 untuk jam pertama dan Rp3.500 per jam berikutnya dengan batas harian "
+        "sesuai aturan yang berlaku, estimasi maks. Rp21.000/hari)."
+    )
+
+    return durasi_jam, total, keterangan

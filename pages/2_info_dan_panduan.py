@@ -6,9 +6,6 @@ utils.tampilkan_header(
     subjudul="Panduan penggunaan aplikasi, jam operasional gerbang UI, serta profil tim pengembang."
 )
 
-st.title("ℹ️ Informasi & Panduan ParkirUI")
-st.markdown("Panduan penggunaan aplikasi, informasi parkir di lingkungan Universitas Indonesia, serta profil tim pengembang.")
-
 tab1, tab2, tab3 = st.tabs([
     "📖 Cara Menggunakan Aplikasi",
     "🚧 Aturan & Jam Operasional UI",

@@ -2,17 +2,21 @@ import math
 
 # Daftar koordinat gedung/tujuan populer di UI Depok (Latitude, Longitude)
 GEDUNG_UI = {
-    "Gedung Baru Fasilkom UI": (-6.3649, 106.8287),
+    "Gedung Baru Fasilkom UI": (-6.370216489277029, 106.82709373549889),
     "Gedung Lama Fasilkom UI": (-6.3642, 106.8285),
-    "Perpustakaan Pusat (Perpusat)": (-6.3647, 106.8315),
-    "Balairung UI": (-6.3672, 106.8294),
-    "Fakultas Teknik (FT)": (-6.3623, 106.8242),
-    "Fakultas Ilmu Pengetahuan Budaya (FIB)": (-6.3635, 106.8260),
-    "Fakultas Ilmu Sosial & Ilmu Politik (FISIP)": (-6.3612, 106.8295),
-    "Fakultas Ekonomi & Bisnis (FEB)": (-6.3602, 106.8262),
-    "Fakultas Hukum (FH)": (-6.3644, 106.8300),
-    "Rumpun Ilmu Kesehatan (RIK)": (-6.3695, 106.8312),
-    "Stasiun UI": (-6.3606, 106.8317),
+    "Perpustakaan Pusat (Perpusat)": (-6.365018802344897, 106.82929054521713),
+    "Balairung UI": (-6.367512740681399, 106.83016348330732),
+    "Fakultas Teknik (FT)": (-6.362138130289634, 106.82459739655404),
+    "Fakultas Ilmu Pengetahuan Budaya (FIB)": (-6.362838050520286, 106.82813473727678),
+    "Fakultas Ilmu Sosial & Ilmu Politik (FISIP)": (-6.361633738246376, 106.83000948700881),
+    "Fakultas Ilmu Administrasi (FIA)": (-6.362928252485178, 106.82893514282972),
+    "Fakultas Ekonomi & Bisnis (FEB)": (-6.359662662584739, 106.82599594870283),
+    "Fakultas Hukum (FH)": (-6.364545275509245, 106.83193438510416),
+    "Fakultas Psikologi (FPsi)": (-6.362526964113297, 106.83052681029187),
+    "Fakultas MIPA (FMIPA)": (-6.368602079493644, 106.82719565447125),
+    "Rumpun Ilmu Kesehatan (RIK)": (-6.371047314623296, 106.8299557308988),
+    "Program Pendidikan Vokasi UI": (-6.369568578866214, 106.82041388585696),
+    "Stasiun UI": (-6.36072946369951, 106.83176498979682),
 }
 
 def hitung_jarak_haversine(lat1, lon1, lat2, lon2):
@@ -44,9 +48,7 @@ def cari_parkir_terdekat(df_parkir, nama_gedung, jenis_kendaraan):
     df_tersedia = df_parkir[df_parkir["Status"] != "Penuh"].copy()
 
     # 2. Filter: sesuaikan dengan jenis kendaraan ('Motor' atau 'Mobil')
-    df_tersedia = df_tersedia[
-        df_tersedia["Kendaraan"].str.contains(jenis_kendaraan, case=False, na=False)
-    ]
+    df_tersedia = df_tersedia[df_tersedia["Kendaraan"] == jenis_kendaraan]
 
     if df_tersedia.empty:
         return df_tersedia

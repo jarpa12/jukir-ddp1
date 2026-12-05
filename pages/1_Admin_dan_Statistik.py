@@ -7,6 +7,14 @@ db.init_db()
 
 st.title("🛡️ Dashboard Petugas & Analisis Jam Sibuk")
 
+# Cek apakah ada laporan mahasiswa yang sudah mencapai kuorum (>= 8 laporan)
+notif_admin = db.get_notifikasi_admin()
+if notif_admin:
+    st.warning(
+        f"🔔 **Notifikasi Masuk ({len(notif_admin)} Lokasi):** Terdapat laporan mahasiswa yang sudah mencapai "
+        f"minimal **{db.MIN_LAPORAN} laporan** dan menunggu verifikasi di tab **Panel Petugas Parkir (Admin)**."
+    )
+
 # --- SISTEM LOGIN SEDERHANA (SESSION STATE) ---
 if "admin_logged_in" not in st.session_state:
     st.session_state.admin_logged_in = False
@@ -20,7 +28,6 @@ with tab_statistik:
     st.subheader("📈 Estimasi Tingkat Kepadatan Parkir Kampus per Jam")
     st.write("Gunakan grafik ini untuk merencanakan jam kedatangan ke kampus agar terhindar dari parkiran penuh.")
 
-    # Data pola jam sibuk kampus UI (07:00 - 20:00) dalam persen (%)
     data_jam_sibuk = pd.DataFrame({
         "Jam": ["07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"],
         "Area Fasilkom & Perpusat (%)": [35, 85, 95, 90, 80, 75, 90, 95, 85, 65, 45, 30, 20, 10],
@@ -62,6 +69,38 @@ with tab_admin:
                 st.session_state.admin_logged_in = False
                 st.rerun()
 
+        # --- KOTAK NOTIFIKASI LAPORAN MAHASISWA (>= 8 LAPORAN) ---
+        st.subheader(f"🔔 Notifikasi Laporan Mahasiswa (≥ {db.MIN_LAPORAN} Laporan)")
+        if not notif_admin:
+            st.caption("Belum ada antrean laporan mahasiswa yang mencapai batas minimal verifikasi.")
+        else:
+            for item in notif_admin:
+                p_id, nama, kendaraan, status_lama, status_usulan, jumlah, waktu_akhir = item
+                with st.container(border=True):
+                    col_info, col_btn1, col_btn2 = st.columns([3, 1.3, 1])
+                    with col_info:
+                        st.markdown(f"**{nama}** ({kendaraan})")
+                        st.write(
+                            f"Status saat ini: **{status_lama}** ➡️ Usulan mahasiswa: **{status_usulan}** "
+                            f"(**{jumlah} laporan** • terakhir {waktu_akhir})"
+                        )
+                    with col_btn1:
+                        if st.button("✅ Setujui & Ubah Status", key=f"approve_{p_id}_{status_usulan}", use_container_width=True):
+                            db.update_status_parkiran(
+                                p_id,
+                                status_usulan,
+                                pelapor=f"Petugas Resmi UI ({jumlah} Laporan)"
+                            )
+                            st.success(f"Status {nama} diperbarui menjadi {status_usulan}!")
+                            st.rerun()
+                    with col_btn2:
+                        if st.button("❌ Abaikan", key=f"reject_{p_id}_{status_usulan}", use_container_width=True):
+                            db.reset_laporan_sementara(p_id)
+                            st.info(f"Notifikasi untuk {nama} diabaikan.")
+                            st.rerun()
+
+        st.markdown("---")
+
         data_raw = db.get_all_parkiran()
         kolom = ["ID", "Nama", "Lat", "Lon", "Kendaraan", "Status", "Kapasitas", "Update Terakhir"]
         df = pd.DataFrame(data_raw, columns=kolom)
@@ -90,14 +129,14 @@ with tab_admin:
                     st.warning(f"{hapus_lokasi} telah dihapus dari database.")
                     st.rerun()
 
-        # Fitur B: Tambah Lokasi Parkir Baru (Mempermudah input data lapangan)
+        # Fitur B: Tambah Lokasi Parkir Baru
         with col2:
             st.subheader("➕ Tambah Titik Parkir Baru")
             with st.form("admin_add_form"):
                 nama_baru = st.text_input("Nama Parkiran (misal: Parkiran Motor FH UI)")
                 lat_baru = st.number_input("Latitude (contoh: -6.3644)", value=-6.3640, format="%.6f")
                 lon_baru = st.number_input("Longitude (contoh: 106.8286)", value=106.8285, format="%.6f")
-                kendaraan_baru = st.selectbox("Jenis Kendaraan:", ["Motor", "Mobil", "Mobil & Motor"])
+                kendaraan_baru = st.selectbox("Jenis Kendaraan:", ["Motor", "Mobil"])
                 kapasitas_baru = st.number_input("Estimasi Kapasitas Slot:", min_value=10, max_value=1000, value=100, step=10)
                 status_awal = st.selectbox("Status Awal:", ["Lega", "Ramai", "Penuh"])
 

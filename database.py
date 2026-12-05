@@ -53,14 +53,15 @@ def init_db():
         ("Parkiran Motor Fasilkom (Gedung Lama)", -6.3644, 106.8286, "Motor", "Lega", 150, waktu_sekarang),
         ("Parkiran Motor Fasilkom (Gedung Baru)", -6.369962011807046, 106.82800327086436, "Motor", "Lega", 150, waktu_sekarang),
         ("Parkiran Motor Perpusat", -6.3645, 106.8313, "Motor", "Ramai", 200, waktu_sekarang),
-        ("Parkiran Motor FIB UI", -6.3635, 106.8260, "Motor", "Penuh", 120, waktu_sekarang),
+        ("Parkiran Motor FIB UI", -6.364403733564943, 106.82728130492491, "Motor", "Penuh", 300, waktu_sekarang),
         ("Parkiran Motor Fakultas Teknik (FT UI)", -6.3620, 106.8238, "Motor", "Lega", 220, waktu_sekarang),
-        ("Parkiran Motor Fakultas Ilmu Administrasi (FIA UI)", -6.3605, 106.8303, "Motor", "Lega", 130, waktu_sekarang),
         ("Parkiran Motor FEB UI", -6.3599, 106.8261, "Motor", "Ramai", 180, waktu_sekarang),
         ("Parkiran Motor FMIPA UI", -6.369324357366205, 106.82608255620116, "Motor", "Lega", 200, waktu_sekarang),
         ("Parkiran Motor Rumpun Ilmu Kesehatan (RIK UI)", -6.3704, 106.8306, "Motor", "Ramai", 210, waktu_sekarang),
-        ("Parkiran Motor Vokasi UI", -6.3712, 106.8295, "Motor", "Lega", 160, waktu_sekarang),
-        ("Parkiran Motor Stasiun UI (Pintu Timur)", -6.3607, 106.8318, "Motor", "Penuh", 350, waktu_sekarang),
+        ("Parkiran Motor Vokasi UI", -6.3712, 106.8295, "Motor", "Lega", 160, waktu_sekarang), 
+        ("Parkiran Motor FISIP UI", -6.362575011347369, 106.82864277516289, "Motor", "Lega", 300, waktu_sekarang), 
+        ("Parkiran Motor FIA (Gedung Lama)", -6.363095646663645, 106.8287675107975, "Motor", "Lega", 300, waktu_sekarang), 
+
 
         # --- PARKIRAN MOBIL ---
         ("Parkiran Mobil Fasilkom (Gedung Baru)", -6.3653, 106.8288, "Mobil", "Ramai", 60, waktu_sekarang),

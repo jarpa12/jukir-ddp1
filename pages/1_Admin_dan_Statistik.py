@@ -1,14 +1,11 @@
 import streamlit as st
 import pandas as pd
 import database as db
-import utils
 
+st.set_page_config(page_title="Admin & Statistik - ParkirUI", layout="wide")
 db.init_db()
 
-utils.tampilkan_header(
-    judul="🛡️ Dashboard Petugas & Analisis Jam Sibuk",
-    subjudul="Pantau grafik kepadatan kampus, riwayat pembaruan, serta verifikasi laporan mahasiswa."
-)
+st.title("🛡️ Dashboard Petugas & Analisis Jam Sibuk")
 
 # Cek apakah ada laporan mahasiswa yang sudah mencapai kuorum (>= 8 laporan)
 notif_admin = db.get_notifikasi_admin()
@@ -54,11 +51,33 @@ with tab_statistik:
 # TAB 2: PANEL PETUGAS PARKIR (BUTUH PIN)
 # ==========================================
 with tab_admin:
-    if st.session_state.get("role") != "admin":
-        st.error("Halaman ini khusus untuk petugas parkir UI (Admin).")
+    if not st.session_state.admin_logged_in:
+        st.warning("Halaman ini khusus untuk petugas parkir UI / admin sistem.")
+        pin_input = st.text_input("Masukkan PIN Petugas (Default: 1234):", type="password")
+        if st.button("Masuk"):
+            if pin_input == "1234":
+                st.session_state.admin_logged_in = True
+                st.rerun()
+            else:
+                st.error("PIN salah! Coba lagi.")
     else:
-        st.success("✅ Login sebagai Petugas Parkir UI")
-        # ... lanjutkan kode kotak notifikasi & form admin seperti biasa ...
+        col_head, col_logout = st.columns([4, 1])
+        with col_head:
+            st.success("✅ Login sebagai Petugas Parkir UI")
+        with col_logout:
+            if st.button("Logout", use_container_width=True):
+                st.session_state.admin_logged_in = False
+                st.rerun()
+
+        # --- TAMPILKAN PEMBERITAHUAN AKSI ADMIN SETELAH RERUN ---
+        if "pesan_admin" in st.session_state:
+            tipe_pesan, isi_pesan = st.session_state.pop("pesan_admin")
+            if tipe_pesan == "success":
+                st.success(isi_pesan)
+            elif tipe_pesan == "warning":
+                st.warning(isi_pesan)
+            else:
+                st.info(isi_pesan)
 
         # --- KOTAK NOTIFIKASI LAPORAN MAHASISWA (>= 8 LAPORAN) ---
         st.subheader(f"🔔 Notifikasi Laporan Mahasiswa (≥ {db.MIN_LAPORAN} Laporan)")
@@ -82,12 +101,18 @@ with tab_admin:
                                 status_usulan,
                                 pelapor=f"Petugas Resmi UI ({jumlah} Laporan)"
                             )
-                            st.success(f"Status {nama} diperbarui menjadi {status_usulan}!")
+                            st.session_state["pesan_admin"] = (
+                                "success",
+                                f"✅ Laporan disetujui! Status **{nama}** berhasil diubah menjadi **{status_usulan}**."
+                            )
                             st.rerun()
                     with col_btn2:
                         if st.button("❌ Abaikan", key=f"reject_{p_id}_{status_usulan}", use_container_width=True):
                             db.reset_laporan_sementara(p_id)
-                            st.info(f"Notifikasi untuk {nama} diabaikan.")
+                            st.session_state["pesan_admin"] = (
+                                "info",
+                                f"ℹ️ Notifikasi laporan untuk **{nama}** telah diabaikan."
+                            )
                             st.rerun()
 
         st.markdown("---")
@@ -98,7 +123,7 @@ with tab_admin:
 
         col1, col2 = st.columns(2)
 
-        # Fitur A: Update Status Cepat oleh Petugas
+        # Fitur A: Update Status & Hapus Titik Parkir
         with col1:
             st.subheader("🔄 Update Status Resmi")
             with st.form("admin_update_form"):
@@ -107,7 +132,10 @@ with tab_admin:
                 if st.form_submit_button("Simpan Status Resmi", use_container_width=True):
                     p_id = int(df[df["Nama"] == pilih_lokasi]["ID"].values[0])
                     db.update_status_parkiran(p_id, status_resmi, pelapor="Petugas Resmi UI")
-                    st.success(f"Status {pilih_lokasi} resmi diubah menjadi {status_resmi}!")
+                    st.session_state["pesan_admin"] = (
+                        "success",
+                        f"✅ Status resmi **{pilih_lokasi}** berhasil diubah menjadi **{status_resmi}**!"
+                    )
                     st.rerun()
 
             st.markdown("---")
@@ -117,7 +145,10 @@ with tab_admin:
                 if st.form_submit_button("Hapus Data", type="primary", use_container_width=True):
                     p_id = int(df[df["Nama"] == hapus_lokasi]["ID"].values[0])
                     db.hapus_parkiran(p_id)
-                    st.warning(f"{hapus_lokasi} telah dihapus dari database.")
+                    st.session_state["pesan_admin"] = (
+                        "success",
+                        f"✅ Titik parkir **{hapus_lokasi}** berhasil dihapus dari sistem!"
+                    )
                     st.rerun()
 
         # Fitur B: Tambah Lokasi Parkir Baru
@@ -136,5 +167,8 @@ with tab_admin:
                         st.error("Nama parkiran tidak boleh kosong!")
                     else:
                         db.tambah_parkiran(nama_baru, lat_baru, lon_baru, kendaraan_baru, status_awal, kapasitas_baru)
-                        st.success(f"Berhasil menambahkan {nama_baru}!")
+                        st.session_state["pesan_admin"] = (
+                            "success",
+                            f"✅ Titik parkir baru **{nama_baru}** ({kendaraan_baru}) berhasil ditambahkan ke peta!"
+                        )
                         st.rerun()

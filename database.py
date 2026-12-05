@@ -58,7 +58,6 @@ def init_db():
         ("Parkiran Motor FEB UI", -6.3599, 106.8261, "Motor", "Ramai", 180, waktu_sekarang),
         ("Parkiran Motor FMIPA UI", -6.369324357366205, 106.82608255620116, "Motor", "Lega", 200, waktu_sekarang),
         ("Parkiran Motor Rumpun Ilmu Kesehatan (RIK UI)", -6.3704, 106.8306, "Motor", "Ramai", 210, waktu_sekarang),
-        ("Parkiran Motor Vokasi UI", -6.3712, 106.8295, "Motor", "Lega", 160, waktu_sekarang), 
         ("Parkiran Motor FISIP UI", -6.362575011347369, 106.82864277516289, "Motor", "Lega", 300, waktu_sekarang), 
         ("Parkiran Motor FIA (Gedung Lama)", -6.363095646663645, 106.8287675107975, "Motor", "Lega", 300, waktu_sekarang), 
 

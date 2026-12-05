@@ -1,8 +1,10 @@
 import math
+from pathlib import Path
+import streamlit as st
 
 # Daftar koordinat gedung/tujuan populer di UI Depok (Latitude, Longitude)
 GEDUNG_UI = {
-    "Gedung Baru Fasilkom UI": (-6.370216489277029, 106.82709373549889),
+    "Gedung Baru Fasilkom UI": (-6.370269191033357, 106.82778721870388),
     "Gedung Lama Fasilkom UI": (-6.3642, 106.8285),
     "Perpustakaan Pusat (Perpusat)": (-6.365018802344897, 106.82929054521713),
     "Balairung UI": (-6.367512740681399, 106.83016348330732),
@@ -70,3 +72,35 @@ def cari_parkir_terdekat(df_parkir, nama_gedung, jenis_kendaraan):
     # 4. Urutkan dari jarak paling dekat, ambil 3 teratas
     df_hasil = df_tersedia.sort_values(by="Jarak (m)", ascending=True).head(3)
     return df_hasil
+
+def tampilkan_header(judul, subjudul, tampilkan_badge=False):
+    """Membaca file CSS & HTML dari folder assets/ lalu menampilkannya ke Streamlit."""
+    base_dir = Path(__file__).resolve().parent
+    css_path = base_dir / "assets" / "style.css"
+    html_path = base_dir / "assets" / "banner.html"
+
+    # 1. Muat CSS
+    with open(css_path, "r", encoding="utf-8") as f_css:
+        st.markdown(f"<style>{f_css.read()}</style>", unsafe_allow_html=True)
+
+    # 2. Siapkan badge legenda warna (khusus halaman utama)
+    badge_html = ""
+    if tampilkan_badge:
+        badge_html = (
+            '<div class="badge-row">'
+            '<span class="status-pill">🟢 Lega: Slot Banyak</span>'
+            '<span class="status-pill">🟠 Ramai: Mulai Padat</span>'
+            '<span class="status-pill">🔴 Penuh: Cari Alternatif</span>'
+            '<span class="status-pill">🟣 Gedung Tujuan</span>'
+            '</div>'
+        )
+
+    # 3. Muat HTML & hapus indentasi agar tidak terbaca sebagai blok kode oleh Markdown
+    with open(html_path, "r", encoding="utf-8") as f_html:
+        raw_html = f_html.read().format(
+            judul=judul,
+            subjudul=subjudul,
+            badge_html=badge_html
+        )
+        clean_html = "\n".join(line.strip() for line in raw_html.splitlines())
+        st.markdown(clean_html, unsafe_allow_html=True)

@@ -1,0 +1,58 @@
+/* Banner Utama Bernuansa UI */
+.hero-banner {
+    background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 100%);
+    border-left: 6px solid #FDB913;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero-banner h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.hero-banner p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #CBD5E1;
+}
+
+.badge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #F8FAFC;
+}
+
+/* Kartu Rekomendasi (st.metric) */
+div[data-testid="stMetric"] {
+    background-color: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(253, 185, 19, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    border-color: #FDB913;
+}
+
+/* Garis pembatas halus pada sidebar */
+section[data-testid="stSidebar"] {
+    border-right: 1px solid rgba(253, 185, 19, 0.15);
+}

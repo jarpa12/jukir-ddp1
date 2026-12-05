@@ -2,6 +2,7 @@ import sqlite3
 from datetime import datetime
 
 DB_NAME = "parkir_ui.db"
+MIN_LAPORAN = 8  # Batas minimal laporan untuk memicu notifikasi ke admin
 
 def get_connection():
     return sqlite3.connect(DB_NAME, check_same_thread=False)
@@ -31,6 +32,16 @@ def init_db():
             nama_parkiran TEXT NOT NULL,
             status_baru TEXT NOT NULL,
             pelapor TEXT NOT NULL,
+            waktu TEXT NOT NULL
+        )
+    """)
+
+    # Tabel 3: Penampung laporan mahasiswa sebelum diverifikasi admin
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS laporan_sementara (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            parkir_id INTEGER NOT NULL,
+            status_usulan TEXT NOT NULL,
             waktu TEXT NOT NULL
         )
     """)
@@ -80,12 +91,68 @@ def get_all_parkiran():
     conn.close()
     return rows
 
-def update_status_parkiran(parkir_id, status_baru, pelapor="Mahasiswa"):
+def lapor_mahasiswa(parkir_id, status_baru):
+    """
+    Mencatat laporan mahasiswa ke penampungan tanpa langsung mengubah peta.
+    Mengembalikan True jika dicatat, atau False jika status sudah sama dengan kondisi saat ini.
+    """
+    conn = get_connection()
+    cursor = conn.cursor()
+    waktu_sekarang = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    cursor.execute("SELECT status FROM parkiran WHERE id = ?", (parkir_id,))
+    hasil = cursor.fetchone()
+
+    # Jika status yang dilaporkan sama dengan status saat ini di peta
+    if not hasil or hasil[0] == status_baru:
+        conn.close()
+        return False
+
+    cursor.execute("""
+        INSERT INTO laporan_sementara (parkir_id, status_usulan, waktu)
+        VALUES (?, ?, ?)
+    """, (parkir_id, status_baru, waktu_sekarang))
+    conn.commit()
+    conn.close()
+    return True
+
+def get_notifikasi_admin():
+    """Mengambil daftar parkiran yang sudah mencapai >= MIN_LAPORAN untuk diverifikasi admin."""
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT 
+            p.id,
+            p.nama,
+            p.jenis_kendaraan,
+            p.status,
+            ls.status_usulan,
+            COUNT(ls.id) AS jumlah_laporan,
+            MAX(ls.waktu) AS laporan_terakhir
+        FROM laporan_sementara ls
+        JOIN parkiran p ON ls.parkir_id = p.id
+        GROUP BY p.id, ls.status_usulan
+        HAVING COUNT(ls.id) >= ?
+        ORDER BY jumlah_laporan DESC, laporan_terakhir DESC
+    """, (MIN_LAPORAN,))
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
+
+def reset_laporan_sementara(parkir_id):
+    """Menghapus antrean laporan sementara untuk suatu parkiran."""
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM laporan_sementara WHERE parkir_id = ?", (parkir_id,))
+    conn.commit()
+    conn.close()
+
+def update_status_parkiran(parkir_id, status_baru, pelapor="Petugas Resmi UI"):
+    """Mengubah status resmi parkiran oleh admin dan membersihkan antrean laporan."""
     conn = get_connection()
     cursor = conn.cursor()
     waktu_sekarang = datetime.now().strftime("%Y-%m-%d %H:%M")
     
-    # Ambil nama parkiran untuk dicatat di riwayat
     cursor.execute("SELECT nama FROM parkiran WHERE id = ?", (parkir_id,))
     hasil = cursor.fetchone()
     
@@ -100,7 +167,8 @@ def update_status_parkiran(parkir_id, status_baru, pelapor="Mahasiswa"):
             INSERT INTO riwayat_laporan (nama_parkiran, status_baru, pelapor, waktu)
             VALUES (?, ?, ?, ?)
         """, (hasil[0], status_baru, pelapor, waktu_sekarang))
-        
+
+    cursor.execute("DELETE FROM laporan_sementara WHERE parkir_id = ?", (parkir_id,))
     conn.commit()
     conn.close()
 
@@ -119,6 +187,7 @@ def hapus_parkiran(parkir_id):
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("DELETE FROM parkiran WHERE id = ?", (parkir_id,))
+    cursor.execute("DELETE FROM laporan_sementara WHERE parkir_id = ?", (parkir_id,))
     conn.commit()
     conn.close()
 

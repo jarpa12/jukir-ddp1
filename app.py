@@ -57,7 +57,7 @@ with st.container(border=True):
 
 st.markdown("---")
 
-# --- SIDEBAR: FILTER & LAPOR STATUS ---
+# --- SIDEBAR: FILTER PETA ---
 st.sidebar.header("🔍 Filter Peta")
 filter_kendaraan = st.sidebar.radio(
     "Jenis Kendaraan:",
@@ -75,8 +75,17 @@ df_filtered = df[
     (df["Status"].isin(filter_status))
 ]
 
+# --- SIDEBAR: LAPOR KONDISI PARKIR ---
 st.sidebar.markdown("---")
 st.sidebar.header("📢 Lapor Kondisi Parkir")
+
+if "pesan_lapor" in st.session_state:
+    tipe, teks = st.session_state.pop("pesan_lapor")
+    if tipe == "success":
+        st.sidebar.success(teks)
+    else:
+        st.sidebar.info(teks)
+
 with st.sidebar.form("form_lapor"):
     pilih_parkir = st.selectbox("Pilih Lokasi Parkir:", df["Nama"].tolist())
     status_baru = st.radio("Kondisi Saat Ini:", ["Lega", "Ramai", "Penuh"])
@@ -84,8 +93,15 @@ with st.sidebar.form("form_lapor"):
 
     if submit:
         parkir_id = int(df[df["Nama"] == pilih_parkir]["ID"].values[0])
-        db.update_status_parkiran(parkir_id, status_baru)
-        st.sidebar.success(f"Status {pilih_parkir} diperbarui menjadi {status_baru}!")
+        berhasil_catat = db.lapor_mahasiswa(parkir_id, status_baru)
+
+        if berhasil_catat:
+            st.session_state["pesan_lapor"] = ("success", "✅ Laporan telah dicatat!")
+        else:
+            st.session_state["pesan_lapor"] = (
+                "info",
+                f"ℹ️ Status parkirannya udah **{status_baru}**."
+            )
         st.rerun()
 
 # --- PETA INTERAKTIF (FOLIUM) ---

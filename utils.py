@@ -12,7 +12,7 @@ GEDUNG_UI = {
     "Fakultas Ilmu Administrasi (FIA)": (-6.362928252485178, 106.82893514282972),
     "Fakultas Ekonomi & Bisnis (FEB)": (-6.359662662584739, 106.82599594870283),
     "Fakultas Hukum (FH)": (-6.364545275509245, 106.83193438510416),
-    "Fakultas Psikologi (FPsi)": (--6.362526964113297, 106.83052681029187),
+    "Fakultas Psikologi (FPsi)": (-6.362526964113297, 106.83052681029187),
     "Fakultas MIPA (FMIPA)": (-6.368602079493644, 106.82719565447125),
     "Rumpun Ilmu Kesehatan (RIK)": (-6.371047314623296, 106.8299557308988),
     "Program Pendidikan Vokasi UI": (-6.369568578866214, 106.82041388585696),
@@ -48,9 +48,7 @@ def cari_parkir_terdekat(df_parkir, nama_gedung, jenis_kendaraan):
     df_tersedia = df_parkir[df_parkir["Status"] != "Penuh"].copy()
 
     # 2. Filter: sesuaikan dengan jenis kendaraan ('Motor' atau 'Mobil')
-    df_tersedia = df_tersedia[
-        df_tersedia["Kendaraan"].str.contains(jenis_kendaraan, case=False, na=False)
-    ]
+    df_tersedia = df_tersedia[df_tersedia["Kendaraan"] == jenis_kendaraan]
 
     if df_tersedia.empty:
         return df_tersedia

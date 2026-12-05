@@ -1,11 +1,14 @@
 import streamlit as st
 import pandas as pd
 import database as db
+import utils
 
-st.set_page_config(page_title="Admin & Statistik - ParkirUI", layout="wide")
 db.init_db()
 
-st.title("🛡️ Dashboard Petugas & Analisis Jam Sibuk")
+utils.tampilkan_header(
+    judul="🛡️ Dashboard Petugas & Analisis Jam Sibuk",
+    subjudul="Pantau grafik kepadatan kampus, riwayat pembaruan, serta verifikasi laporan mahasiswa."
+)
 
 # Cek apakah ada laporan mahasiswa yang sudah mencapai kuorum (>= 8 laporan)
 notif_admin = db.get_notifikasi_admin()
@@ -51,23 +54,11 @@ with tab_statistik:
 # TAB 2: PANEL PETUGAS PARKIR (BUTUH PIN)
 # ==========================================
 with tab_admin:
-    if not st.session_state.admin_logged_in:
-        st.warning("Halaman ini khusus untuk petugas parkir UI / admin sistem.")
-        pin_input = st.text_input("Masukkan PIN Petugas (Default: 1234):", type="password")
-        if st.button("Masuk"):
-            if pin_input == "1234":
-                st.session_state.admin_logged_in = True
-                st.rerun()
-            else:
-                st.error("PIN salah! Coba lagi.")
+    if st.session_state.get("role") != "admin":
+        st.error("Halaman ini khusus untuk petugas parkir UI (Admin).")
     else:
-        col_head, col_logout = st.columns([4, 1])
-        with col_head:
-            st.success("✅ Login sebagai Petugas Parkir UI")
-        with col_logout:
-            if st.button("Logout", use_container_width=True):
-                st.session_state.admin_logged_in = False
-                st.rerun()
+        st.success("✅ Login sebagai Petugas Parkir UI")
+        # ... lanjutkan kode kotak notifikasi & form admin seperti biasa ...
 
         # --- KOTAK NOTIFIKASI LAPORAN MAHASISWA (>= 8 LAPORAN) ---
         st.subheader(f"🔔 Notifikasi Laporan Mahasiswa (≥ {db.MIN_LAPORAN} Laporan)")

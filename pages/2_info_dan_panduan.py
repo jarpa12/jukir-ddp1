@@ -1,9 +1,9 @@
 import streamlit as st
+import utils
 
-st.set_page_config(
-    page_title="Info & Panduan - ParkirUI",
-    page_icon="ℹ️",
-    layout="wide"
+utils.tampilkan_header(
+    judul="ℹ️ Informasi & Panduan ParkirUI",
+    subjudul="Panduan penggunaan aplikasi, jam operasional gerbang UI, serta profil tim pengembang."
 )
 
 st.title("ℹ️ Informasi & Panduan ParkirUI")

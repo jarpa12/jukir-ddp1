@@ -1,7 +1,7 @@
 import streamlit as st
 import utils
 
-st.set_page_config(page_title="Info & Panduan - ParkirUI", layout="wide")
+st.set_page_config(page_title="Info & Panduan - JukirUI", layout="wide")
 
 # Proteksi halaman: wajib login lewat halaman utama dulu
 if not st.session_state.get("logged_in", False):
@@ -98,19 +98,19 @@ with tab3:
         **Anggota 1**
 - **Nama:** Muhammad Fajar Dzikrullah Darussalam
 - **NPM:** 2606806654
-- **Peran:** Backend, Database SQLite & Algoritma Haversine
+- **Peran:** Backend, Database SQLite, Algoritma Haversine, Frontend Peta Interaktif, Halaman Panduan
         """)
     with col2:
         st.markdown("""
         **Anggota 2**
-- **Nama:** [Nama Lengkap Anggota 2]
-- **NPM:** [NPM Anggota 2]
-- **Peran:** Frontend Peta Interaktif & Halaman Panduan
+- **Nama:** Zaidan Iriyadi
+- **NPM:** 2606888622
+- **Peran:** Membuat Konsep Video
         """)
     with col3:
         st.markdown("""
         **Anggota 3**
-- **Nama:** [Nama Lengkap Anggota 3]
-- **NPM:** [NPM Anggota 3]
-- **Peran:** Data Koordinat UI, Dokumentasi & Video Demo
+- **Nama:** Lalu Ragil Azzuhra Ramadhan
+- **NPM:** 2606748521
+- **Peran:** Mengedit Video
         """)

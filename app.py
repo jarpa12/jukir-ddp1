@@ -7,7 +7,7 @@ import database as db
 import utils
 
 # Konfigurasi halaman web
-st.set_page_config(page_title="ParkirUI - Info Parkir Kampus", layout="wide")
+st.set_page_config(page_title="JukirUI", layout="wide")
 
 # Inisialisasi database & session state login
 db.init_db()
@@ -36,7 +36,7 @@ if not st.session_state.logged_in:
 
     with col_login:
         with st.container(border=True):
-            st.markdown("## 🅿️ Login ParkirUI")
+            st.markdown("## 🅿️ Login JukirUI")
             st.write("Sistem Informasi & Rekomendasi Parkir Universitas Indonesia. Pilih jenis akun untuk masuk:")
 
             tab_user, tab_admin = st.tabs(["🎓 User Biasa (Mahasiswa)", "🛡️ Admin (Petugas)"])
@@ -98,7 +98,7 @@ with st.sidebar:
 # =========================================================
 # HALAMAN UTAMA APLIKASI
 # =========================================================
-st.title("🅿️ ParkirUI: Peta & Rekomendasi Parkir Universitas Indonesia")
+st.title("🅿️ JukirUI: Peta & Rekomendasi Parkir Universitas Indonesia")
 st.write("Pantau status kepadatan parkir dan temukan lokasi parkir terdekat dari gedung tujuanmu.")
 
 data_raw = db.get_all_parkiran()

@@ -1,6 +1,6 @@
-# 🅿️ ParkirUI — Peta & Rekomendasi Parkir Universitas Indonesia
+# 🅿️ JukirUI — Peta & Rekomendasi Parkir Universitas Indonesia
 
-**ParkirUI** adalah aplikasi web berbasis **Streamlit** yang membantu sivitas akademika Universitas Indonesia (UI) memantau kondisi kepadatan lahan parkir secara *real-time*, menemukan lokasi parkir terdekat dari gedung tujuan, serta menghitung estimasi tarif parkir kendaraan roda empat di lingkungan Kampus UI Depok.
+**JukirUI** adalah aplikasi web berbasis **Streamlit** yang membantu sivitas akademika Universitas Indonesia (UI) memantau kondisi kepadatan lahan parkir secara *real-time*, menemukan lokasi parkir terdekat dari gedung tujuan, serta menghitung estimasi tarif parkir kendaraan roda empat di lingkungan Kampus UI Depok.
 
 Aplikasi ini dikembangkan sebagai proyek akhir mata kuliah **Dasar-Dasar Pemrograman 1 (DDP1) — Fakultas Ilmu Komputer Universitas Indonesia**.
 

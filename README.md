@@ -107,5 +107,5 @@ Proyek ini disusun oleh Kelompok DDP1 Fasilkom UI:
 | Nama Lengkap | NPM | Kontribusi |
 | :--- | :--- | :--- |
 | Muhammad Fajar Dzikrullah Darussalam | `2606806654` | Backend, Database SQLite & Algoritma Haversine |
-| Zaidan Iriyadi | 2606888622 | Membuat Konsep Video |
-| Lalu Ragil Azzuhra Ramadhan | 2606748521 | Mengedit Video |
+| Zaidan Iriyadi | `2606888622` | Membuat Konsep Video |
+| Lalu Ragil Azzuhra Ramadhan | `2606748521` | Mengedit Video |
